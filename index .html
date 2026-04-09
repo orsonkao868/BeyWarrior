@@ -10,9 +10,6 @@
 </head>
 <body>
 
-  <!-- ══════════════════════════════════
-       導覽列
-  ══════════════════════════════════ -->
   <nav>
     <div class="logo">⚡ BEY<span>WARRIOR</span></div>
     <div class="nav-tabs">
@@ -23,54 +20,46 @@
     </div>
   </nav>
 
-  <!-- ══════════════════════════════════
-       PAGE 1：計分板
-  ══════════════════════════════════ -->
+  <!-- PAGE 1：計分板 -->
   <div id="page-scoreboard" class="page active">
     <div class="section-header">
       <div class="section-title">陀螺鬥士輔助系統</div>
-      <div class="section-sub">BeyWarrior｜點擊分數 +1，長按 -1</div>
+      <div class="section-sub">BeyWarrior｜點擊卡片 +1，長按 -1</div>
     </div>
 
     <div class="scoreboard">
-      <!-- 選手 A -->
-      <div class="player-card p1" id="card1">
-        <input class="player-name-input" id="p1name" value="選手 A" maxlength="20">
-        <div class="score-display"
-             id="score1"
-             onclick="addScore(1)"
-             oncontextmenu="subScore(1, event)"
-             ontouchstart="touchStart(1)"
-             ontouchend="touchEnd()">0</div>
-        <div class="score-hint">TAP +1 ／ 長按 -1</div>
+      <div class="player-card p1" id="card1"
+           onclick="addScore(1)"
+           oncontextmenu="subScore(1,event)"
+           ontouchstart="touchStart(1,event)"
+           ontouchend="touchEnd()"
+           ontouchmove="touchMove()">
+        <input class="player-name-input" id="p1name" value="選手 A" maxlength="20"
+               onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+        <div class="score-display" id="score1">0</div>
+        <div class="score-hint">點擊整張卡片 +1 ／ 長按 -1</div>
       </div>
 
-      <!-- VS 中間欄 -->
-      <div class="vs-col">
-        <div class="vs-text">VS</div>
-      </div>
+      <div class="vs-col"><div class="vs-text">VS</div></div>
 
-      <!-- 選手 B -->
-      <div class="player-card p2" id="card2">
-        <input class="player-name-input" id="p2name" value="選手 B" maxlength="20">
-        <div class="score-display"
-             id="score2"
-             onclick="addScore(2)"
-             oncontextmenu="subScore(2, event)"
-             ontouchstart="touchStart(2)"
-             ontouchend="touchEnd()">0</div>
-        <div class="score-hint">TAP +1 ／ 長按 -1</div>
+      <div class="player-card p2" id="card2"
+           onclick="addScore(2)"
+           oncontextmenu="subScore(2,event)"
+           ontouchstart="touchStart(2,event)"
+           ontouchend="touchEnd()"
+           ontouchmove="touchMove()">
+        <input class="player-name-input" id="p2name" value="選手 B" maxlength="20"
+               onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+        <div class="score-display" id="score2">0</div>
+        <div class="score-hint">點擊整張卡片 +1 ／ 長按 -1</div>
       </div>
     </div>
 
-    <!-- 操作按鈕 -->
     <div class="score-actions">
       <button class="btn btn-gold" onclick="declareWinner()">🏆 宣告勝利</button>
       <button class="btn btn-secondary" onclick="resetScores()">🔄 重置比賽</button>
       <button class="btn btn-secondary" onclick="saveMatch()">💾 記錄比賽</button>
     </div>
-
-    <!-- 製作人標記 -->
     <div class="credit">製作人：OK</div>
   </div>
 
@@ -81,34 +70,28 @@
       <div class="victory-label">勝利者</div>
       <div class="victory-name" id="victoryName">—</div>
       <div class="victory-score" id="victoryScore"></div>
-      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <button class="btn btn-gold" onclick="closeVictory()">🎉 繼續</button>
-        <button class="btn btn-secondary" onclick="resetScores(); closeVictory()">重置比賽</button>
+        <button class="btn btn-secondary" onclick="resetScores();closeVictory()">重置比賽</button>
       </div>
     </div>
   </div>
   <div class="confetti-wrap" id="confettiWrap"></div>
 
-
-  <!-- ══════════════════════════════════
-       PAGE 2：分組晉級賽
-  ══════════════════════════════════ -->
+  <!-- PAGE 2：分組晉級賽 -->
   <div id="page-bracket" class="page">
     <div class="section-header">
       <div class="section-title">分組晉級賽</div>
-      <div class="section-sub">支援 2～1000 人，自動生成晉級賽表</div>
+      <div class="section-sub">選多少人就是多少人，奇數自動輪空晉級，最後 2-3 人直接點選</div>
     </div>
-
     <div class="inner-tabs">
-      <button class="inner-tab active" onclick="switchInner('bracket', 'setup', this)">⚙️ 設定</button>
-      <button class="inner-tab" onclick="switchInner('bracket', 'draw', this)">📋 賽表</button>
+      <button class="inner-tab active" onclick="switchInner('bracket','setup',this)">⚙️ 設定</button>
+      <button class="inner-tab" onclick="switchInner('bracket','draw',this)">📋 賽表</button>
     </div>
-
-    <!-- 設定頁 -->
     <div id="bracket-setup" class="inner-page active">
       <div class="bracket-setup-wrap">
         <div class="form-group">
-          <label class="form-label">參賽人數</label>
+          <label class="form-label">參賽人數（最多 1000）</label>
           <input type="number" class="form-input" id="playerCount"
                  value="8" min="2" max="1000" oninput="genPlayerInputs()">
           <div class="bracket-info" id="bracketInfo"></div>
@@ -123,41 +106,32 @@
         </div>
       </div>
     </div>
-
-    <!-- 賽表頁 -->
     <div id="bracket-draw" class="inner-page">
       <div class="flex" style="margin-bottom:16px;">
         <button class="btn btn-secondary" onclick="backToSetup()">← 返回設定</button>
         <button class="btn btn-secondary" onclick="generateBracket()">🔀 重新抽籤</button>
       </div>
+      <div class="bracket-scroll-hint">← 左右滑動查看完整賽表 →</div>
       <div class="bracket-container" id="bracketContainer"></div>
     </div>
   </div>
 
-
-  <!-- ══════════════════════════════════
-       PAGE 3：零件資料庫
-  ══════════════════════════════════ -->
+  <!-- PAGE 3：零件資料庫 -->
   <div id="page-parts" class="page">
     <div class="section-header">
       <div class="section-title">零件資料庫</div>
       <div class="section-sub">依系列分類管理所有戰鬥陀螺零件</div>
     </div>
-
     <div class="inner-tabs">
-      <button class="inner-tab active" onclick="switchInner('parts','list',this); renderParts()">📦 我的零件</button>
+      <button class="inner-tab active" onclick="switchInner('parts','list',this);renderParts()">📦 我的零件</button>
       <button class="inner-tab" onclick="switchInner('parts','add',this)">➕ 新增零件</button>
-      <button class="inner-tab" onclick="switchInner('parts','stats',this); renderPartStats()">📊 零件統計</button>
+      <button class="inner-tab" onclick="switchInner('parts','stats',this);renderPartStats()">📊 零件統計</button>
     </div>
-
-    <!-- 零件列表 -->
     <div id="parts-list" class="inner-page active">
-      <div class="flex" style="margin-bottom:16px; gap:10px; flex-wrap:wrap;">
+      <div class="flex" style="margin-bottom:16px;gap:10px;flex-wrap:wrap;">
         <input type="text" class="form-input" id="partSearch"
-               placeholder="搜尋零件名稱..." oninput="renderParts()"
-               style="flex:1; min-width:150px;">
-        <select class="form-select" id="partSeriesFilter"
-                onchange="renderParts()" style="width:130px;">
+               placeholder="搜尋零件名稱..." oninput="renderParts()" style="flex:1;min-width:150px;">
+        <select class="form-select" id="partSeriesFilter" onchange="renderParts()" style="width:130px;">
           <option value="">全部系列</option>
           <option value="BX">BX 系列</option>
           <option value="UX">UX 系列</option>
@@ -166,35 +140,27 @@
       </div>
       <div class="parts-grid" id="partsGrid"></div>
     </div>
-
-    <!-- 新增零件 -->
     <div id="parts-add" class="inner-page">
       <div class="add-part-form">
         <div class="modal-title">新增零件</div>
-
         <div class="form-group">
           <label class="form-label">① 選擇系列</label>
           <div class="series-selector">
             <div class="series-btn active" data-series="BX" onclick="selectSeries('BX')">
-              <div class="series-name">BX</div>
-              <div class="series-sub">3 個零件</div>
+              <div class="series-name">BX</div><div class="series-sub">3 個零件</div>
             </div>
             <div class="series-btn" data-series="UX" onclick="selectSeries('UX')">
-              <div class="series-name">UX</div>
-              <div class="series-sub">3 個零件</div>
+              <div class="series-name">UX</div><div class="series-sub">3 個零件</div>
             </div>
             <div class="series-btn cx" data-series="CX" onclick="selectSeries('CX')">
-              <div class="series-name">CX</div>
-              <div class="series-sub">6 個零件</div>
+              <div class="series-name">CX</div><div class="series-sub">6 個零件</div>
             </div>
           </div>
         </div>
-
         <div class="form-group">
           <label class="form-label">② 零件類型</label>
           <div id="partTypeSelector"></div>
         </div>
-
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">零件名稱</label>
@@ -209,17 +175,13 @@
             </select>
           </div>
         </div>
-
         <div class="form-group">
           <label class="form-label">備注 / 特殊效果</label>
           <input class="form-input" id="newPartNote" placeholder="特殊技能、搭配建議...">
         </div>
-
         <button class="btn btn-gold" onclick="addPart()">➕ 新增零件</button>
       </div>
     </div>
-
-    <!-- 零件統計 -->
     <div id="parts-stats" class="inner-page">
       <div class="stats-grid" id="partStatsCards"></div>
       <div class="divider"></div>
@@ -230,30 +192,23 @@
     </div>
   </div>
 
-
-  <!-- ══════════════════════════════════
-       PAGE 4：戰績記錄
-  ══════════════════════════════════ -->
+  <!-- PAGE 4：戰績記錄 -->
   <div id="page-records" class="page">
     <div class="section-header">
       <div class="section-title">戰績記錄</div>
       <div class="section-sub">個人記帳、多人統計與強度分析</div>
     </div>
-
     <div class="inner-tabs">
-      <button class="inner-tab active" onclick="switchInner('records','personal',this); renderPersonalLog()">👤 個人戰績</button>
-      <button class="inner-tab" onclick="switchInner('records','multi',this); renderMultiLog()">⚔️ 多人戰績</button>
-      <button class="inner-tab" onclick="switchInner('records','analysis',this); renderAnalysis()">📈 強度分析</button>
+      <button class="inner-tab active" onclick="switchInner('records','personal',this);renderPersonalLog()">👤 個人戰績</button>
+      <button class="inner-tab" onclick="switchInner('records','multi',this);renderMultiLog()">⚔️ 多人戰績</button>
+      <button class="inner-tab" onclick="switchInner('records','analysis',this);renderAnalysis()">📈 強度分析</button>
     </div>
-
-    <!-- 個人戰績 -->
     <div id="records-personal" class="inner-page active">
-      <div class="flex" style="margin-bottom:16px; gap:10px;">
+      <div class="flex" style="margin-bottom:16px;gap:10px;">
         <button class="btn btn-gold" onclick="openPersonalForm(null)">➕ 新增記錄</button>
         <button class="btn btn-secondary" onclick="exportPersonalExcel()">⬇️ 匯出 Excel</button>
-        <select class="form-select" id="pLogFilter"
-                onchange="renderPersonalLog()"
-                style="width:110px; padding:8px 12px; margin-left:auto;">
+        <select class="form-select" id="pLogFilter" onchange="renderPersonalLog()"
+                style="width:110px;padding:8px 12px;margin-left:auto;">
           <option value="">全部</option>
           <option value="win">✅ 勝</option>
           <option value="lose">❌ 負</option>
@@ -262,8 +217,6 @@
       <div class="stats-grid" id="personalStats"></div>
       <div id="personalLog"></div>
     </div>
-
-    <!-- 多人戰績 -->
     <div id="records-multi" class="inner-page">
       <div class="flex" style="margin-bottom:16px;">
         <button class="btn btn-secondary" onclick="exportMultiExcel()">⬇️ 匯出 Excel</button>
@@ -271,8 +224,6 @@
       <div class="stats-grid" id="overallStats"></div>
       <div id="matchLog"></div>
     </div>
-
-    <!-- 強度分析 -->
     <div id="records-analysis" class="inner-page">
       <div class="inner-tabs" style="margin-bottom:16px;">
         <button class="inner-tab active" id="anaTab1" onclick="switchAnalysis('config')">🏆 配置勝率</button>
@@ -283,12 +234,7 @@
     </div>
   </div>
 
-
-  <!-- ══════════════════════════════════
-       MODALS
-  ══════════════════════════════════ -->
-
-  <!-- 零件詳情 Modal -->
+  <!-- MODALS -->
   <div class="modal" id="partModal">
     <div class="modal-box">
       <div class="modal-title" id="partModalTitle">零件詳情</div>
@@ -300,7 +246,6 @@
     </div>
   </div>
 
-  <!-- 記錄比賽 Modal -->
   <div class="modal" id="saveMatchModal">
     <div class="modal-box" style="max-width:580px;">
       <div class="modal-title">💾 記錄比賽配置</div>
@@ -309,7 +254,7 @@
         <div class="config-builder" id="configBuilderP1"></div>
       </div>
       <div class="divider"></div>
-      <div style="margin-bottom:8px;">
+      <div>
         <div class="config-player-label p2-label" id="saveP2Label">選手 B 的配置</div>
         <div class="config-builder" id="configBuilderP2"></div>
       </div>
@@ -320,7 +265,6 @@
     </div>
   </div>
 
-  <!-- 個人記錄 Modal -->
   <div class="modal" id="personalFormModal">
     <div class="modal-box" style="max-width:540px;">
       <div class="modal-title" id="personalFormTitle">➕ 新增個人記錄</div>
@@ -355,10 +299,10 @@
       <div class="form-group">
         <label class="form-label">自己的系列</label>
         <div class="config-series-tabs" id="pLogSeriesTabs">
-          <button class="config-series-tab active" onclick="setPLogSeries('BX', this)">BX</button>
-          <button class="config-series-tab" onclick="setPLogSeries('UX', this)">UX</button>
-          <button class="config-series-tab" onclick="setPLogSeries('CX', this)">CX</button>
-          <button class="config-series-tab" onclick="setPLogSeries('', this)">未記錄</button>
+          <button class="config-series-tab active" onclick="setPLogSeries('BX',this)">BX</button>
+          <button class="config-series-tab" onclick="setPLogSeries('UX',this)">UX</button>
+          <button class="config-series-tab" onclick="setPLogSeries('CX',this)">CX</button>
+          <button class="config-series-tab" onclick="setPLogSeries('',this)">未記錄</button>
         </div>
       </div>
       <div class="form-group" id="pLogConfigArea"></div>
@@ -373,9 +317,7 @@
     </div>
   </div>
 
-  <!-- Toast 通知 -->
   <div class="toast" id="toast"></div>
-
   <script src="app.js"></script>
 </body>
 </html>
